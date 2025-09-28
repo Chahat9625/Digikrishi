@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DigiKrishi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <span class="brand-text">DigiKrishi</span>
+            </div>
+            
+            <div class="nav-links desktop-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="ai-expert.html" class="nav-link">AI Expert</a>
+            </div>
+            
+            <div class="auth-buttons desktop-nav">
+                <button class="btn btn-outline" onclick="logout()">Logout</button>
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard">
+        <div class="dashboard-container">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <h1>Welcome back, Farmer!</h1>
+                <p>Here's what's happening on your farm today</p>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>24</h3>
+                            <p>Crops Monitored</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>28°C</h3>
+                            <p>Current Temperature</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>65%</h3>
+                            <p>Soil Moisture</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>+12%</h3>
+                            <p>Yield Increase</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="actions-section">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <div class="action-card" onclick="openScanner('soil')">
+                        <div class="action-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h3>Soil Scan</h3>
+                        <p>Analyze soil composition and health</p>
+                        <button class="btn btn-primary">Start Scan</button>
+                    </div>
+                    
+                    <div class="action-card" onclick="openScanner('crop')">
+                        <div class="action-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h3>Crop Scan</h3>
+                        <p>Check crop health and detect diseases</p>
+                        <button class="btn btn-primary">Start Scan</button>
+                    </div>
+                    
+                    <div class="action-card" onclick="showWeather()">
+                        <div class="action-icon">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <h3>Weather Info</h3>
+                        <p>Get detailed weather forecasts</p>
+                        <button class="btn btn-primary">View Weather</button>
+                    </div>
+                    
+                    <div class="action-card" onclick="window.location.href='ai-expert.html'">
+                        <div class="action-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Ask AI Expert</h3>
+                        <p>Get farming advice and solutions</p>
+                        <button class="btn btn-primary">Ask Question</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="activity-section">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Soil Analysis Completed</h4>
+                            <p>Field A - Nitrogen levels optimal, pH slightly acidic</p>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Crop Health Check</h4>
+                            <p>Tomato plants - Minor pest activity detected</p>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>AI Consultation</h4>
+                            <p>Asked about irrigation timing for wheat crop</p>
+                            <span class="activity-time">2 days ago</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scanner Modal -->
+    <div class="modal" id="scannerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="scannerTitle">Scanner</h3>
+                <button class="modal-close" onclick="closeScannerModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="scanner-area">
+                    <div class="camera-placeholder">
+                        <i class="fas fa-camera fa-3x"></i>
+                        <p>Camera will appear here</p>
+                        <p class="scanner-instruction">Click "Start Camera" to begin scanning</p>
+                    </div>
+                    <div class="scanner-controls">
+                        <button class="btn btn-primary" onclick="startCamera()">Start Camera</button>
+                        <button class="btn btn-outline" onclick="uploadImage()">Upload Image</button>
+                    </div>
+                </div>
+                <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Expert - DigiKrishi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <span class="brand-text">DigiKrishi</span>
+            </div>
+            
+            <div class="nav-links desktop-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="ai-expert.html" class="nav-link active">AI Expert</a>
+            </div>
+            
+            <div class="auth-buttons desktop-nav">
+                <button class="btn btn-outline" onclick="logout()">Logout</button>
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- AI Expert Chat -->
+    <main class="ai-expert">
+        <div class="chat-container">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="expert-info">
+                    <div class="expert-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="expert-details">
+                        <h2>AI Farming Expert</h2>
+                        <p class="expert-status">
+                            <span class="status-indicator online"></span>
+                            Available 24/7
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="english">English</option>
+                        <option value="hindi">हिंदी</option>
+                        <option value="punjabi">ਪੰਜਾਬੀ</option>
+                        <option value="gujarati">ગુજરાતી</option>
+                        <option value="marathi">मराठी</option>
+                        <option value="tamil">தமிழ்</option>
+                        <option value="telugu">తెలుగు</option>
+                        <option value="kannada">ಕನ್ನಡ</option>
+                        <option value="bengali">বাংলা</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! I'm your AI farming expert. I can help you with:</p>
+                        <ul>
+                            <li>Crop disease identification and treatment</li>
+                            <li>Soil health and fertilizer recommendations</li>
+                            <li>Irrigation and water management</li>
+                            <li>Pest control strategies</li>
+                            <li>Seasonal farming advice</li>
+                            <li>Weather-based recommendations</li>
+                        </ul>
+                        <p>What would you like to know about farming today?</p>
+                    </div>
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+
+            <!-- Quick Questions -->
+            <div class="quick-questions">
+                <h3>Quick Questions:</h3>
+                <div class="question-buttons">
+                    <button class="question-btn" onclick="askQuestion('What crops should I plant this season?')">
+                        What crops for this season?
+                    </button>
+                    <button class="question-btn" onclick="askQuestion('How to improve soil fertility?')">
+                        Improve soil fertility?
+                    </button>
+                    <button class="question-btn" onclick="askQuestion('Best irrigation schedule for wheat?')">
+                        Irrigation for wheat?
+                    </button>
+                    <button class="question-btn" onclick="askQuestion('How to prevent crop diseases?')">
+                        Prevent crop diseases?
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input">
+                <form class="chat-form" onsubmit="sendMessage(event)">
+                    <div class="input-container">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Ask your farming question..." 
+                            required
+                        >
+                        <button type="button" class="attachment-btn" onclick="attachImage()">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <button type="submit" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+                <input type="file" id="imageAttachment" accept="image/*" style="display: none;" onchange="handleImageAttachment(event)">
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
